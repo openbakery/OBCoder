@@ -29,6 +29,7 @@
 		A71B32782BEA396800BFA26D /* PlistCoderTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71B32752BEA396800BFA26D /* PlistCoderTest.swift */; };
 		A71B32792BEA396800BFA26D /* PlistDecoderTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71B32762BEA396800BFA26D /* PlistDecoderTest.swift */; };
 		A71B327A2BEA396800BFA26D /* PlistCoder_Base_Test.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71B32772BEA396800BFA26D /* PlistCoder_Base_Test.swift */; };
+		A737C6A830E2D43F00689025 /* Key.swift in Sources */ = {isa = PBXBuildFile; fileRef = A737C6A730E2D43C00689025 /* Key.swift */; };
 		A75B749C2CC24F63000706AB /* Hamcrest in Frameworks */ = {isa = PBXBuildFile; productRef = A75B749B2CC24F63000706AB /* Hamcrest */; };
 /* End PBXBuildFile section */
 
@@ -67,6 +68,7 @@
 		A71B32752BEA396800BFA26D /* PlistCoderTest.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PlistCoderTest.swift; sourceTree = "<group>"; };
 		A71B32762BEA396800BFA26D /* PlistDecoderTest.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PlistDecoderTest.swift; sourceTree = "<group>"; };
 		A71B32772BEA396800BFA26D /* PlistCoder_Base_Test.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PlistCoder_Base_Test.swift; sourceTree = "<group>"; };
+		A737C6A730E2D43C00689025 /* Key.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Key.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -132,6 +134,7 @@
 				A71B32492BEA352300BFA26D /* JSON */,
 				A71B32552BEA354200BFA26D /* Plist */,
 				A71B32452BEA352000BFA26D /* Coder.swift */,
+				A737C6A730E2D43C00689025 /* Key.swift */,
 				A71B32432BEA352000BFA26D /* Decoder.swift */,
 				A71B32442BEA352000BFA26D /* Encodable.swift */,
 			);
@@ -341,6 +344,7 @@
 			files = (
 				A71B32532BEA353C00BFA26D /* DictionaryDecoder.swift in Sources */,
 				A71B32462BEA352000BFA26D /* Decoder.swift in Sources */,
+				A737C6A830E2D43F00689025 /* Key.swift in Sources */,
 				A71B32542BEA353C00BFA26D /* EncodableToDictionaryExtension.swift in Sources */,
 				A71B324C2BEA352E00BFA26D /* JSONCoder.swift in Sources */,
 				A71B32592BEA354B00BFA26D /* PlistCoder.swift in Sources */,

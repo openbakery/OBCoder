@@ -68,16 +68,16 @@ open class JSONDecoder: Decoder {
 	}
 
 
-	public func decoder(forKey key: String) -> Decoder? {
-		if let value = data[key] as? [String: Any] {
+	public func decoder(forKey key: Key) -> Decoder? {
+		if let value = data[key.rawValue] as? [String: Any] {
 			let decoder = JSONDecoder(data: value)
 			return decoder
 		}
 		return nil
 	}
 
-	public func decodeArray<T>(forKey key: String, closure: DecodeClosure<T>) -> [T]? {
-		if let dataArray = data[key] as? [[String: Any]] {
+	public func decodeArray<T>(forKey key: Key, closure: DecodeClosure<T>) -> [T]? {
+		if let dataArray = data[key.rawValue] as? [[String: Any]] {
 			var resultArray = [T]()
 			for data in dataArray {
 				let decoder = JSONDecoder(data: data)
@@ -90,46 +90,46 @@ open class JSONDecoder: Decoder {
 		return nil
 	}
 
-	public func string(forKey key: String) -> String? {
-		if let value = data[key] as? String {
+	public func string(forKey key: Key) -> String? {
+		if let value = data[key.rawValue] as? String {
 			return value
 		}
 		return nil
 	}
 
-	public func bool(forKey key: String) -> Bool? {
-		if let value = data[key] as? Bool {
+	public func bool(forKey key: Key) -> Bool? {
+		if let value = data[key.rawValue] as? Bool {
 			return value
 		}
-		if let stringValue = data[key] as? String {
+		if let stringValue = data[key.rawValue] as? String {
 			return Bool(stringValue)
 		}
 		return nil
 	}
 
-	public func integer(forKey key: String) -> Int? {
-		if let value = data[key] as? Int {
+	public func integer(forKey key: Key) -> Int? {
+		if let value = data[key.rawValue] as? Int {
 			return value
 		}
-		if let stringValue = data[key] as? String {
+		if let stringValue = data[key.rawValue] as? String {
 			return Int(stringValue)
 		}
 		return nil
 	}
 
-	public func float(forKey key: String) -> Float? {
-		if let value = data[key] as? Float {
+	public func float(forKey key: Key) -> Float? {
+		if let value = data[key.rawValue] as? Float {
 			return value
 		}
-		if let stringValue = data[key] as? String {
+		if let stringValue = data[key.rawValue] as? String {
 			return Float(stringValue)
 		}
 		return nil
 	}
 
 
-	public func point(forKey key: String) -> CGPoint? {
-		guard let dictionary = data[key] as? [String: Any] else {
+	public func point(forKey key: Key) -> CGPoint? {
+		guard let dictionary = data[key.rawValue] as? [String: Any] else {
 			return nil
 		}
 
@@ -143,22 +143,22 @@ open class JSONDecoder: Decoder {
 		return CGPoint(x: x, y: y)
 	}
 
-	public func stringArray(forKey key: String) -> [String]? {
-		if let result = data[key] as? [String] {
+	public func stringArray(forKey key: Key) -> [String]? {
+		if let result = data[key.rawValue] as? [String] {
 			return result
 		}
 		return nil
 	}
 
-	public func intArray(forKey key: String) -> [Int]? {
-		if let result = data[key] as? [Int] {
+	public func intArray(forKey key: Key) -> [Int]? {
+		if let result = data[key.rawValue] as? [Int] {
 			return result
 		}
 		return nil
 	}
 
-	public func dictionary(forKey key: String) -> [String: Any]? {
-		if let result = data[key] as? [String: Any] {
+	public func dictionary(forKey key: Key) -> [String: Any]? {
+		if let result = data[key.rawValue] as? [String: Any] {
 			return result
 		}
 		return nil

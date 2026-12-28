@@ -34,24 +34,24 @@ open class JSONCoder: Coder {
 		self.data = self.data.merging(coder.data) { (current, _) in current }
 	}
 
-	public func encode(_ string: String, forKey key: String) {
+	public func encode(_ string: String, forKey key: Key) {
 		encodeObject(string as AnyObject, forKey: key)
 	}
 
-	public func encode(_ boolValue: Bool, forKey key: String) {
+	public func encode(_ boolValue: Bool, forKey key: Key) {
 		encodeObject(NSNumber(value: boolValue), forKey: key)
 	}
 
-	public func encode(_ number: Int, forKey key: String) {
+	public func encode(_ number: Int, forKey key: Key) {
 		encodeObject(NSNumber(value: number), forKey: key)
 	}
 
-	public func encode(_ number: Float, forKey key: String) {
+	public func encode(_ number: Float, forKey key: Key) {
 		encodeObject(NSNumber(value: number), forKey: key)
 	}
 
 
-	public func encode(_ point: CGPoint, forKey key: String) {
+	public func encode(_ point: CGPoint, forKey key: Key) {
 		let pointDictionary = [
 			"x": NSNumber(value: Float(point.x)),
 			"y": NSNumber(value: Float(point.y))
@@ -59,27 +59,27 @@ open class JSONCoder: Coder {
 		encodeObject(pointDictionary as AnyObject, forKey: key)
 	}
 
-	func encodeObject(_ object: AnyObject, forKey key: String) {
-		data[key] = object
+	func encodeObject(_ object: AnyObject, forKey key: Key) {
+		data[key.rawValue] = object
 	}
 
-	public func encode(_ encodeable: Encodable, forKey key: String) {
+	public func encode(_ encodeable: Encodable, forKey key: Key) {
 		let coder = JSONCoder()
 		encodeable.encode(with: coder)
 		encodeObject(coder.data as AnyObject, forKey: key)
 	}
 
 
-	public func encode(_ array: [String], forKey key: String) {
+	public func encode(_ array: [String], forKey key: Key) {
 		encodeObject(array as AnyObject, forKey: key)
 	}
 
-	public func encode(_ array: [Int], forKey key: String) {
+	public func encode(_ array: [Int], forKey key: Key) {
 		encodeObject(array as AnyObject, forKey: key)
 	}
 
 
-	public func encode(_ array: [Encodable], forKey key: String) {
+	public func encode(_ array: [Encodable], forKey key: Key) {
 		var dataArray = [AnyObject]()
 		for encodable in array {
 			let coder = JSONCoder()
@@ -89,26 +89,26 @@ open class JSONCoder: Coder {
 		encodeObject(dataArray as AnyObject, forKey: key)
 	}
 
-	public func encode(objects: [AnyObject], forKey key: String) {
+	public func encode(objects: [AnyObject], forKey key: Key) {
 		encodeObject(objects as AnyObject, forKey: key)
 	}
 
 
 
-	public func encode(_ dictionary: [String: Any], forKey key: String) {
-		data[key] = dictionary as AnyObject
+	public func encode(_ dictionary: [String: Any], forKey key: Key) {
+		data[key.rawValue] = dictionary as AnyObject
 	}
 
 
 
-	public func encode(dictionary: [String: Encodable], forKey key: String) {
+	public func encode(dictionary: [String: Encodable], forKey key: Key) {
 		var encodedDictionary = [String: Any]()
 		for (key, encodable) in dictionary {
 			let coder = JSONCoder()
 			encodable.encode(with: coder)
-			encodedDictionary[key] = coder.data
+			encodedDictionary[key.rawValue] = coder.data
 		}
-		data[key] = encodedDictionary
+		data[key.rawValue] = encodedDictionary
 	}
 
 
